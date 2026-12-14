@@ -1,0 +1,29 @@
+{
+  "collections": [
+    {
+      "name": "posts",
+      "fields": [
+        { "name": "id", "type": "number", "required": true },
+        { "name": "title", "type": "string", "required": true, "min": 1, "max": 200 },
+        { "name": "subtitle", "type": "string", "required": true, "min": 1, "max": 300 },
+        { "name": "content", "type": "string", "required": true, "min": 1, "max": 5000 },
+        { "name": "author", "type": "string", "required": true, "min": 1, "max": 100 },
+        { "name": "created", "type": "date", "required": false, "default": "CurrentDate" },
+        { "name": "readTime", "type": "number", "required": true, "min": 0 },
+        { "name": "comments", "type": "number", "required": true, "min": 0 },
+        { "name": "shares", "type": "number", "required": true, "min": 0 }
+      ],
+      "permissions": {
+        "GET": ["anonymous"],
+        "POST": ["anonymous"],
+        "PUT": ["anonymous"],
+        "PATCH": ["anonymous"],
+        "DELETE": ["anonymous"]
+      }
+    }
+  ],
+  "users": [],
+  "data": {
+    "posts": []
+  }
+}

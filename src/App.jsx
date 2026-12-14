@@ -1,13 +1,25 @@
+import BlogPostDetail from './pages/BlogPostDetail.jsx'
+import Nav from './components/Nav.jsx'
 import './App.css'
-import logo from './assets/logo-white.png'
+import { Routes, Route } from 'react-router-dom'
+import Home from './pages/Home.jsx'
+import NieuwePost from './pages/NieuwePost.jsx'
+import AllePosts from './pages/AllePosts.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 function App() {
     return (
-        <div className="page-container">
-            <img src={logo} alt="Company logo"/>
-            <h1>Begin hier met het maken van jouw blog-applicatie!</h1>
-        </div>
-    )
+        <>
+            <Nav />
+            <Routes>
+                <Route path="/posts/:id" element={<BlogPostDetail />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/nieuwe-post" element={<NieuwePost />} />
+            <Route path="/alle-posts" element={<AllePosts />} />
+            <Route path="*" element={<NotFound />} />
+            </Routes>
+        </>
+    );
 }
 
 export default App
